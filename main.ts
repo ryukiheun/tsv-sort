@@ -1,2 +1,2 @@
-F=require('fs'),f=F.readdirSync('/input')[0],C={},K=r=>C[r]??=r.split('\t')[1].replace(/\d+/g,m=>`${BigInt(m)}`.padStart(99,0))
+F=require('fs'),f=F.readdirSync('/input')[0],K=r=>r.split('\t')[1].replace(/\d+/g,m=>`${BigInt(m)}`.padStart(99,0))
 F.writeFileSync('/output/'+f.slice(0,-2)+'out',F.readFileSync('/input/'+f,'utf8').slice(0,-1).split('\n').sort((a,b)=>K(a)<K(b)?-1:K(a)>K(b)).join('\n')+'\n')
